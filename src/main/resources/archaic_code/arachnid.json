@@ -1,0 +1,50 @@
+{
+  "classes": [
+    "com/thesmiley7/arachnid/brain/",
+    "com/thesmiley7/arachnid/nav/",
+    "com/thesmiley7/arachnid/common/Species",
+    "com/thesmiley7/arachnid/common/Rig",
+    "com/thesmiley7/arachnid/common/SnakeRig",
+    "com/thesmiley7/arachnid/common/SnakeTrail",
+    "com/thesmiley7/arachnid/client/SpiderVisual",
+    "com/thesmiley7/arachnid/limbs/ClientLimbs"
+  ],
+  "types": {
+    "com/thesmiley7/arachnid/world/WorldQuery$Hit": "com/electrifiedded/archaiclib/modern/world/VoxelQuery$Hit",
+    "com/thesmiley7/arachnid/world/WorldQuery$Surface": "com/electrifiedded/archaiclib/modern/world/VoxelQuery$Surface",
+    "com/thesmiley7/arachnid/": "com/electrifiedded/arachnid/",
+    "net/minecraft/world/level/Level": "net/minecraft/world/World",
+    "net/minecraft/world/level/BlockGetter": "net/minecraft/world/World",
+    "net/minecraft/world/level/block/state/BlockState": "net/minecraft/block/state/IBlockState",
+    "net/minecraft/world/level/block/Block": "net/minecraft/block/Block",
+    "net/minecraft/world/level/block/IronBarsBlock": "net/minecraft/block/BlockPane",
+    "net/minecraft/tags/TagKey": "java/lang/Object",
+    "net/minecraft/core/Direction$Axis": "java/lang/Object",
+    "net/minecraft/core/BlockPos": "net/minecraft/util/math/BlockPos",
+    "net/minecraft/world/phys/shapes/VoxelShape": "com/electrifiedded/arachnid/compat/OrigBridge$Shape",
+    "net/minecraft/network/FriendlyByteBuf": "net/minecraft/network/PacketBuffer",
+    "org/slf4j/Logger": "org/apache/logging/log4j/Logger"
+  },
+  "methods": {
+    "net/minecraft/world/level/Level.m_141937_()I": "com/electrifiedded/arachnid/compat/OrigBridge.minY",
+    "net/minecraft/world/level/block/state/BlockState.m_204336_(Lnet/minecraft/tags/TagKey;)Z": "com/electrifiedded/arachnid/compat/OrigBridge.is",
+    "net/minecraft/world/level/block/state/BlockState.m_60795_()Z": "com/electrifiedded/arachnid/compat/OrigBridge.isAir",
+    "net/minecraft/world/level/block/state/BlockState.m_60734_()Lnet/minecraft/world/level/block/Block;": "com/electrifiedded/arachnid/compat/OrigBridge.block",
+    "net/minecraft/world/level/block/state/BlockState.m_60812_(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/phys/shapes/VoxelShape;": "com/electrifiedded/arachnid/compat/OrigBridge.collisionShape",
+    "net/minecraft/world/phys/shapes/VoxelShape.m_83281_()Z": "com/electrifiedded/arachnid/compat/OrigBridge.shapeEmpty",
+    "net/minecraft/world/phys/shapes/VoxelShape.m_83297_(Lnet/minecraft/core/Direction$Axis;)D": "com/electrifiedded/arachnid/compat/OrigBridge.shapeMax",
+    "net/minecraft/core/BlockPos.m_121882_(III)J": "com/electrifiedded/arachnid/compat/OrigBridge.asLong",
+    "com/mojang/logging/LogUtils.getLogger()Lorg/slf4j/Logger;": "com/electrifiedded/arachnid/compat/OrigBridge.logger",
+    "net/minecraft/network/FriendlyByteBuf.m_130130_(I)Lnet/minecraft/network/FriendlyByteBuf;": "com/electrifiedded/arachnid/compat/OrigBridge.writeVarInt",
+    "net/minecraft/network/FriendlyByteBuf.m_130242_()I": "com/electrifiedded/arachnid/compat/OrigBridge.readVarInt",
+    "java/lang/Class.getResourceAsStream(Ljava/lang/String;)Ljava/io/InputStream;": "com/electrifiedded/arachnid/compat/OrigBridge.resource"
+  },
+  "fields": {
+    "net/minecraft/tags/BlockTags.f_13035_": "com/electrifiedded/arachnid/compat/OrigBridge.LEAVES",
+    "net/minecraft/tags/BlockTags.f_13029_": "com/electrifiedded/arachnid/compat/OrigBridge.SAND",
+    "net/minecraft/tags/BlockTags.f_13103_": "com/electrifiedded/arachnid/compat/OrigBridge.DOORS",
+    "net/minecraftforge/common/Tags$Blocks.GLASS": "com/electrifiedded/arachnid/compat/OrigBridge.GLASS",
+    "net/minecraftforge/common/Tags$Blocks.GLASS_PANES": "com/electrifiedded/arachnid/compat/OrigBridge.GLASS_PANES",
+    "net/minecraft/core/Direction$Axis.Y": "com/electrifiedded/arachnid/compat/OrigBridge.AXIS_Y"
+  }
+}

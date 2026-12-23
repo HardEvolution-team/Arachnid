@@ -1,0 +1,53 @@
+repositories {
+    maven {
+        name = 'CurseMaven'
+        url = 'https://cursemaven.com'
+    }
+    maven {
+        name = 'CleanroomCurseMaven'
+        url = 'https://curse.cleanroommc.com'
+    }
+    maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+    }
+    mavenCentral()
+    mavenLocal()
+}
+
+dependencies {
+    if (enable_lwjglx.toBoolean()) {
+        compileOnly "com.cleanroommc:lwjglx:1.0.0"
+    }
+    modImplementation files("${rootDir}/../ArchaicLib/build/libs/archaiclib-${archaiclib_version}-dev.jar")
+    // optional: amulets and belts are Baubles items (registered only when Baubles is installed)
+
+
+
+
+
+}
+
+// ---- original code (ARR): the spider/snake brain, navigation and leg IK run from the player's own original jar
+// (ArchaicLib OriginalCode). Compiling needs the same remapped classes, built here from a local copy of
+// ARACHNID-2.0.0.jar; they are compileOnly and never packed into our jar.
+def originalJar = file(project.findProperty('original_jar') ?: "${rootDir}/run/client/archaic_originals/ARACHNID-2.0.0.jar")
+def originalApi = file("${buildDir}/original/arachnid-original-api.jar")
+configurations { originalTool }
+dependencies {
+    originalTool files("${rootDir}/../ArchaicLib/build/libs/archaiclib-${archaiclib_version}-dev.jar")
+    originalTool 'org.ow2.asm:asm-commons:9.8'
+    originalTool 'com.google.code.gson:gson:2.10.1'
+    originalTool 'org.apache.logging.log4j:log4j-api:2.17.1'
+    compileOnly files(originalApi)
+}
+tasks.register('remapOriginal', JavaExec) {
+    description = 'Builds the compile-only API of the original classes (needs ARACHNID-2.0.0.jar, -Poriginal_jar=<path>)'
+    inputs.file(originalJar)
+    inputs.file('src/main/resources/archaic_code/arachnid.json')
+    outputs.file(originalApi)
+    classpath = configurations.originalTool
+    mainClass = 'com.electrifiedded.archaiclib.original.OriginalCode'
+    args file('src/main/resources/archaic_code/arachnid.json').absolutePath, originalJar.absolutePath, originalApi.absolutePath
+}
+tasks.named('compileJava') { dependsOn 'remapOriginal' }

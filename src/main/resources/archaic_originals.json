@@ -1,0 +1,18 @@
+{
+  "_comment": "Where ArchaicLib downloads the original files of this port from. Edit freely; set locked=true to keep your edits when the mod updates. Files go to archaic_originals/ and are checked by sha256.",
+  "port": "arachnid",
+  "version": 2,
+  "locked": false,
+  "files": [
+    {
+      "file": "ARACHNID-2.0.0.jar",
+      "name": "ARACHNID 2.0.0 for 1.20.1 (by TheSmiley7)",
+      "sha256": "45b2e0afe17cb31b21f9788383a76f8a687a313107ab811b03e58f784d59b2a2",
+      "size": 15470259,
+      "page": "https://www.curseforge.com/minecraft/mc-mods/arachnid",
+      "mirrors": [
+        "https://mediafilez.forgecdn.net/files/9935/954/ARACHNID-2.0.0.jar"
+      ]
+    }
+  ]
+}
